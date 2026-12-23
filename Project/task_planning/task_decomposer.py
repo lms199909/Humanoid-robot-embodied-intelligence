@@ -6,6 +6,7 @@ from __future__ import annotations
 from common.types import TaskGoal, SceneGraph, Skill, SkillSequence
 from common.logging import setup_logger
 from .llm_client import BaseLLMClient, LLMError
+from .plan_validator import PlanValidator
 
 _log = setup_logger("task_decomposer")
 
@@ -13,15 +14,21 @@ _log = setup_logger("task_decomposer")
 class TaskDecomposer:
     """调 LLM 做任务分解;失败时降级到本地预设模板(Readme §10.2)。"""
 
-    def __init__(self, llm: BaseLLMClient, fallback_templates: dict | None = None):
+    def __init__(self, llm: BaseLLMClient, fallback_templates: dict | None = None,
+                 validator: PlanValidator | None = None):
         self.llm = llm
         self.fallback_templates = fallback_templates or _DEFAULT_TEMPLATES
+        self.validator = validator or PlanValidator()
 
     def decompose(self, goal: TaskGoal, scene: SceneGraph) -> SkillSequence:
-        """主入口。LLM 失败自动降级。"""
+        """主入口。LLM 失败或输出非法技能序列时自动降级。"""
         try:
             raw_skills = self.llm.decompose(goal.__dict__, scene.__dict__)
-            return self._parse(raw_skills)
+            seq = self._parse(raw_skills)
+            errors = self.validator.validate(seq)
+            if errors:
+                raise ValueError("invalid skill sequence: " + "; ".join(errors))
+            return seq
         except (LLMError, Exception) as e:
             _log.warning(f"LLM decompose failed ({type(e).__name__}: {e}), falling back to template")
             return self._fallback(goal, scene)

@@ -1,0 +1,20 @@
+# Isaac Sim 5.1 offline wheel cache downloaded during local setup (~4.1 GB)
+_isaac_cache/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local simulation/training outputs and logs
+MUJOCO_LOG.TXT
+*.log
+Project/model_training/policies/
+Project/model_training/episodes.jsonl
+Project/model_training/_smoke_logs/
+Project/simulation/factory/out/factory_scene.xml
+
+# Local temporary diagnostic files / archives
+_*.ps1
+auto_tune_patch.json
+oli_ladder_scene_*.zip

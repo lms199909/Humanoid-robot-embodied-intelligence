@@ -4,9 +4,10 @@ from .wbc import WBCController
 from .low_level_servo import LowLevelServo
 from .skill_executor import SkillExecutor
 from .feedback import FeedbackMonitor
+from .task_executor import TaskExecutor
 from .control_node import ControlNode
 
 __all__ = [
     "MPCPlanner", "WBCController", "LowLevelServo",
-    "SkillExecutor", "FeedbackMonitor", "ControlNode",
+    "SkillExecutor", "FeedbackMonitor", "TaskExecutor", "ControlNode",
 ]

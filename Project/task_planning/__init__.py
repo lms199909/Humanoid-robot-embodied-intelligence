@@ -9,6 +9,8 @@ from .llm_client import (
 from .task_decomposer import TaskDecomposer
 from .skill_library import SkillLibrary, SkillSpec
 from .replanner import Replanner
+from .task_stack import TaskStack, TaskFrame
+from .plan_validator import PlanValidator
 from .planning_node import PlanningNode
 
 __all__ = [
@@ -20,5 +22,7 @@ __all__ = [
     "TaskDecomposer",
     "SkillLibrary", "SkillSpec",
     "Replanner",
+    "TaskStack", "TaskFrame",
+    "PlanValidator",
     "PlanningNode",
 ]

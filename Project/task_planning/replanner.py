@@ -6,6 +6,8 @@
   - 降级:每种失败类型一个兜底技能序列
 """
 from __future__ import annotations
+import math
+
 from common.types import Skill, SkillSequence, RobotState, FailureType, ExecutionStatus
 from common.logging import setup_logger
 from .llm_client import BaseLLMClient, LLMError
@@ -35,13 +37,39 @@ class Replanner:
           - 跟踪误差 > 阈值 → F_TRAJECTORY
           - 感知中断 → F_PERCEPTION
         """
-        # 简化的稳定性检测
+        # 稳定性:base 高度 / 倾角
         if actual.base_pose[2] < 0.3:
             return FailureType.F_STABILITY
+        q = actual.imu.orientation_xyzw if actual.imu else None
+        if q is None or len(q) != 4:
+            if len(actual.base_pose) >= 7:
+                q = actual.base_pose[3:7]  # base_pose is x,y,z + xyzw
+        if q is not None and len(q) == 4:
+            qx, qy, qz, qw = q
+            sinp = 2.0 * (qw * qy - qz * qx)
+            pitch = math.degrees(math.asin(max(-1.0, min(1.0, sinp))))
+            if abs(pitch) > 60.0:
+                return FailureType.F_STABILITY
 
-        # TODO: 倾角检测、力矩突变检测等需要更复杂逻辑,留给实装
-        if execution.failure:
+        # 执行层已经给出的失败类型(如抓取/感知)
+        if execution is not None and execution.failure:
             return execution.failure
+
+        # 关节跟踪误差
+        if expected.joint is not None and actual.joint is not None:
+            ep, ap = expected.joint.position, actual.joint.position
+            if ep and ap:
+                n = min(len(ep), len(ap))
+                rms = (sum((ep[i] - ap[i]) ** 2 for i in range(n)) / n) ** 0.5
+                if rms > 1.0:
+                    return FailureType.F_TRAJECTORY
+
+        # 力矩突变(简化碰撞判据)
+        if actual.joint is not None and actual.joint.effort:
+            eff = [abs(e) for e in actual.joint.effort]
+            avg = sum(eff) / len(eff) if eff else 0.0
+            if eff and max(eff) > 50.0 and max(eff) > 2.0 * avg:
+                return FailureType.F_COLLISION
         return FailureType.F_TIMEOUT  # 默认
 
     def replan(

@@ -115,9 +115,17 @@ class FeedbackMonitor:
     # ============================================================
     # 失败分类(上层调用)
     # ============================================================
+    def check_state(self, state: RobotState) -> str:
+        """Combined L2/L3 check: return a FailureType string, or '' if OK."""
+        if not self.check_stability(state):
+            return FailureType.F_STABILITY
+        if not self.check_collision(state):
+            return FailureType.F_COLLISION
+        return ""
+
     def classify_failure(self, expected: RobotState, actual: RobotState) -> str:
         """根据实际状态 vs 期望,归类失败类型。"""
-        if actual.base_pose[2] < self.min_base_height:
+        if not self.check_stability(actual):
             return FailureType.F_STABILITY
         if self.joint_tracking_error(expected, actual) > 1.0:
             return FailureType.F_TRAJECTORY

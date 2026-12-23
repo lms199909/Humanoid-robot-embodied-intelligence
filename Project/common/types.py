@@ -119,3 +119,6 @@ class ExecutionStatus:
     progress: float = 0.0
     failure: str = ""        # FailureType.* 之一,空 = OK
     error_msg: str = ""
+    task_id: str = ""
+    stack_depth: int = 0
+    replans: int = 0

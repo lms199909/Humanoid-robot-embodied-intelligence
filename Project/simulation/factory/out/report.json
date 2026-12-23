@@ -1,0 +1,492 @@
+{
+  "layout": {
+    "step_height": 0.15,
+    "n_steps": 5,
+    "step_width": 0.3,
+    "platform_height": 0.75,
+    "ramp_slope_deg": 12.0,
+    "ramp_length": 3.52847258210884,
+    "nodes": {
+      "start": [
+        3.0,
+        8.0,
+        0.0
+      ],
+      "shelf": [
+        3.0,
+        12.5,
+        0.0
+      ],
+      "workbench": [
+        7.0,
+        12.5,
+        0.0
+      ],
+      "parts_bin": [
+        11.0,
+        12.5,
+        0.0
+      ],
+      "assembly_station": [
+        11.0,
+        9.0,
+        0.0
+      ],
+      "stairs_bottom": [
+        5.5,
+        4.0,
+        0.0
+      ],
+      "ramp_bottom": [
+        3.7715274178911598,
+        1.5,
+        0.0
+      ],
+      "platform": [
+        12.5,
+        4.0,
+        0.75
+      ]
+    }
+  },
+  "model": {
+    "nu": 31,
+    "nq": 38,
+    "nv": 37,
+    "ngeom": 320
+  },
+  "static": [
+    {
+      "node": "start",
+      "base_xyz": [
+        3.0,
+        8.0,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        3.019993429820874,
+        8.00025588959112
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "shelf",
+      "base_xyz": [
+        3.0,
+        12.5,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        3.019993429820874,
+        12.50025588959112
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "workbench",
+      "base_xyz": [
+        7.0,
+        12.5,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        7.019993429820875,
+        12.50025588959112
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "parts_bin",
+      "base_xyz": [
+        11.0,
+        12.5,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        11.019993429820873,
+        12.50025588959112
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "assembly_station",
+      "base_xyz": [
+        11.0,
+        9.0,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        11.019993429820873,
+        9.00025588959112
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "stairs_bottom",
+      "base_xyz": [
+        5.5,
+        4.0,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        5.519993429820874,
+        4.000255889591119
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "ramp_bottom",
+      "base_xyz": [
+        3.7715274178911598,
+        1.5,
+        0.8922454633453547
+      ],
+      "ground_z": 0.0,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.7755575615628914e-17,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        3.7915208477120337,
+        1.5002558895911193
+      ],
+      "com_in_support": true,
+      "ok": true
+    },
+    {
+      "node": "platform",
+      "base_xyz": [
+        12.5,
+        4.0,
+        1.6422454633453547
+      ],
+      "ground_z": 0.75,
+      "base_height_err": 0.0,
+      "foot_clearance": -2.220446049250313e-16,
+      "tilt_deg": 0.0,
+      "contacts": 4,
+      "com_xy": [
+        12.519993429820873,
+        4.000255889591119
+      ],
+      "com_in_support": true,
+      "ok": true
+    }
+  ],
+  "routes": {
+    "clearance_violations": [],
+    "issues": [],
+    "tasks": [
+      {
+        "name": "tour",
+        "description": "Visit every station and return to start",
+        "edges": [
+          [
+            "start",
+            "shelf"
+          ],
+          [
+            "shelf",
+            "workbench"
+          ],
+          [
+            "workbench",
+            "parts_bin"
+          ],
+          [
+            "parts_bin",
+            "assembly_station"
+          ],
+          [
+            "assembly_station",
+            "workbench"
+          ],
+          [
+            "workbench",
+            "start"
+          ]
+        ],
+        "nodes": [
+          "start",
+          "shelf",
+          "workbench",
+          "parts_bin",
+          "assembly_station",
+          "workbench",
+          "start"
+        ],
+        "length_m": 27.34,
+        "objects": []
+      },
+      {
+        "name": "parts_to_assembly",
+        "description": "Pick a light part from the shelf and bring it to the assembly station",
+        "edges": [
+          [
+            "start",
+            "shelf"
+          ],
+          [
+            "shelf",
+            "workbench"
+          ],
+          [
+            "workbench",
+            "assembly_station"
+          ]
+        ],
+        "nodes": [
+          "start",
+          "shelf",
+          "workbench",
+          "assembly_station"
+        ],
+        "length_m": 13.82,
+        "objects": [
+          "obj_box_light",
+          "obj_base_plate"
+        ]
+      },
+      {
+        "name": "bin_to_platform",
+        "description": "Pick a bolt from the parts bin and deliver it to the mezzanine platform",
+        "edges": [
+          [
+            "start",
+            "workbench"
+          ],
+          [
+            "workbench",
+            "parts_bin"
+          ],
+          [
+            "parts_bin",
+            "workbench"
+          ],
+          [
+            "workbench",
+            "start"
+          ],
+          [
+            "start",
+            "stairs_bottom"
+          ],
+          [
+            "stairs_bottom",
+            "platform"
+          ]
+        ],
+        "nodes": [
+          "start",
+          "workbench",
+          "parts_bin",
+          "workbench",
+          "start",
+          "stairs_bottom",
+          "platform"
+        ],
+        "length_m": 31.76,
+        "objects": [
+          "obj_bolt",
+          "mezz_crates"
+        ]
+      },
+      {
+        "name": "workbench_tool",
+        "description": "Fetch the wrench from the workbench",
+        "edges": [
+          [
+            "start",
+            "workbench"
+          ]
+        ],
+        "nodes": [
+          "start",
+          "workbench"
+        ],
+        "length_m": 6.02,
+        "objects": [
+          "obj_tool"
+        ]
+      },
+      {
+        "name": "climb_stairs",
+        "description": "Climb the stairs to the platform and come back down the stairs",
+        "edges": [
+          [
+            "start",
+            "stairs_bottom"
+          ],
+          [
+            "stairs_bottom",
+            "platform"
+          ],
+          [
+            "platform",
+            "stairs_bottom"
+          ],
+          [
+            "stairs_bottom",
+            "start"
+          ]
+        ],
+        "nodes": [
+          "start",
+          "stairs_bottom",
+          "platform",
+          "stairs_bottom",
+          "start"
+        ],
+        "length_m": 23.43,
+        "objects": []
+      },
+      {
+        "name": "ramp_cycle",
+        "description": "Walk up the ramp to the platform and return via the stairs",
+        "edges": [
+          [
+            "start",
+            "ramp_bottom"
+          ],
+          [
+            "ramp_bottom",
+            "platform"
+          ],
+          [
+            "platform",
+            "stairs_bottom"
+          ],
+          [
+            "stairs_bottom",
+            "start"
+          ]
+        ],
+        "nodes": [
+          "start",
+          "ramp_bottom",
+          "platform",
+          "stairs_bottom",
+          "start"
+        ],
+        "length_m": 27.72,
+        "objects": []
+      }
+    ],
+    "ok": true
+  },
+  "stand": [
+    {
+      "node": "start",
+      "duration_s": 3.0,
+      "fall_time_s": 1.745,
+      "survived": false,
+      "final_base_z": 0.34905060234107343,
+      "min_base_z": 0.34905060234107343,
+      "final_pitch_deg": 5.525754713708733,
+      "final_roll_deg": -1.6782893532057377,
+      "kp_scale": 1.0,
+      "ankle_balance": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "render": [
+    {
+      "view": "overview",
+      "node": "start",
+      "path": "E:\\Humanoid-robot-embodied-intelligence\\Project\\simulation\\factory\\out\\overview.png",
+      "shape": [
+        540,
+        960,
+        3
+      ]
+    },
+    {
+      "view": "top_down",
+      "node": "start",
+      "path": "E:\\Humanoid-robot-embodied-intelligence\\Project\\simulation\\factory\\out\\top_down.png",
+      "shape": [
+        540,
+        960,
+        3
+      ]
+    },
+    {
+      "view": "stairs",
+      "node": "stairs_bottom",
+      "path": "E:\\Humanoid-robot-embodied-intelligence\\Project\\simulation\\factory\\out\\stairs.png",
+      "shape": [
+        540,
+        960,
+        3
+      ]
+    },
+    {
+      "view": "start",
+      "node": "start",
+      "path": "E:\\Humanoid-robot-embodied-intelligence\\Project\\simulation\\factory\\out\\start.png",
+      "shape": [
+        540,
+        960,
+        3
+      ]
+    },
+    {
+      "view": "platform",
+      "node": "platform",
+      "path": "E:\\Humanoid-robot-embodied-intelligence\\Project\\simulation\\factory\\out\\platform.png",
+      "shape": [
+        540,
+        960,
+        3
+      ]
+    },
+    {
+      "view": "work_area",
+      "node": "workbench",
+      "path": "E:\\Humanoid-robot-embodied-intelligence\\Project\\simulation\\factory\\out\\work_area.png",
+      "shape": [
+        540,
+        960,
+        3
+      ]
+    }
+  ]
+}
