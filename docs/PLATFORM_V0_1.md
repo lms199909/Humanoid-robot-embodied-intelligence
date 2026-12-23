@@ -1,5 +1,6 @@
 # 可成长全身具身智能平台：v0.1 平台化改造记录
 
+> **状态（2026-12-23 起）：已冻结，进入顾问模式。** 本项目不作为博士论文正文，仅保留第 1 章背景与第 7 章展望；不再新增功能、训练、LLM/VLM API 接入或 B2/C1/C2/装配。后续项目计划以 [具身智能框架项目重新规划](FRAMEWORK_PROJECT_REPLAN_20261223.md) 为准；本文档仅作为 v0.1 的技术记录。  
 > 日期：2026-12-23  
 > 范围：`Project/` 的通用契约层、训练环境配置化、 Episode 日志、后端注册表。  
 > 原则：先把“可复用平台内核”做薄；MuJoCo 与 Isaac 两条仿真路径**同时保留**；具体科学问题由各课题任务插件完成。
@@ -109,7 +110,7 @@ obs, info = env.reset()
 print(env.robot_spec.robot_id, env.task_spec.task_id, env.num_actions, env.num_obs)
 ```
 
-## 6. 边界与下一步
+## 6. 边界与下一步（历史计划，已冻结，不再执行）
 
 本次只完成了“平台契约 + 配置化 + 双后端注册 + 评测日志”的最小基础，**不是完整平台**：
 
@@ -119,7 +120,7 @@ print(env.robot_spec.robot_id, env.task_spec.task_id, env.num_actions, env.num_o
 - 多进程向量环境、GPU/Isaac Lab 大规模训练、手部碰撞/物体/抓取任务、Episode 回放仍未做；
 - `EvalProtocol` 已定义，但尚未跑多种子统一 benchmark。
 
-建议下一步：
+以下为 2026-12-23 早先的候选计划，**现已冻结、不作为任务排期**：
 1. 定义统一的 `RobotAdapter` / `TaskAdapter`（obs/action 构造、reset/step 协议），把 `FactoryHandEnv` 内专用逻辑抽出来；
 2. 增加 multiprocessing vector env 和 `episodes.jsonl` 聚合/对比脚本；
 3. 先补手部碰撞 + B2 抓取、A2 台阶地形，两条后端用同一 `TaskSpec` 对照；
